@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imane Boufelja A03  
+        code apoge:24007404
+    </title>
+    
+  
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-image: url('https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+        }
+
+       
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: rgba(0, 0, 0, 0.7); /* semi-transparent pour lisibilité */
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 0.2em;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+        }
+
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            text-shadow: 1.5px 1.5px 5px rgba(0,0,0,0.7);
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #ffffff;
+            color: #cd25fc;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #f0f0f0;
+        }
+
+       
+        .content {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 30px 20px;
+            background-color: rgba(0, 0, 0, 0.75); /* plus sombre pour contraste */
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-shadow: 1.5px 1.5px 5px rgba(0,0,0,0.7);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+
+        form label {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        input, select {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1.05em;
+        }
+
+        input[type="submit"] {
+            background-color: #fc25d8;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #6a11cb;
+            transform: scale(1.05);
+        }
+
+        
+            font-weight: bold;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+    </style>
+</head>
+<body>
+
+
+    <header>
+        <h1>Imane Boufelja A03</h1>
+        <p id="texte">Bienvenue sur mon site personnel !</p>
+        <button onclick="changerTexte()">Découvrir un message</button>
+    </header>
+
+   
+    <div class="content">
+        <h2>Inscription</h2>
+        <form id="inscriptionForm">
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="prenom" placeholder="Ton prénom" required>
+
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" placeholder="Ton nom" required>
+
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" placeholder="Ton email" required>
+
+            <label for="pass">Mot de passe :</label>
+            <input type="password" id="pass" name="pass" placeholder="Mot de passe" required>
+
+            <label for="role">Je suis :</label>
+            <select id="role" name="role">
+                <option value="etudiant">Étudiant(e)</option>
+                <option value="developpeur">Développeur(se)</option>
+                <option value="autre">Autre</option>
+            </select>
+
+            <input type="submit" value="S'inscrire">
+        </form>
+        <p id="confirmation"></p>
+    </div>
+
+    <script>
+        function changerTexte() {
+            const messages = [
+                "Bienvenue sur mon premier site !",
+                "Merci de visiter mon site !",
+                
+            ];
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById("texte").textContent = msg;
+        }
+
+        const form = document.getElementById('inscriptionForm');
+        form.addEventListener('submit', function(event){
+            event.preventDefault(); 
+            const prenom = document.getElementById('prenom').value;
+            const nom = document.getElementById('nom').value;
+            const email = document.getElementById('email').value;
+            const role = document.getElementById('role').value;
+
+            document.getElementById('confirmation').textContent = 
+                `Merci ${prenom} ${nom} ! Votre inscription en tant que "${role}" a été prise en compte. Nous vous enverrons un email à ${email}.`;
+            
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
